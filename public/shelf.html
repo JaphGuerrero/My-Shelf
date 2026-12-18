@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Shelf | MyShelf</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="vendor/sweetalert2.js"></script>
+  <script type="module" src="js/shelf.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/mark.svg" width="43" height="40" alt="">MyShelf</a>
+      <nav aria-label="Main">
+        <a href="index.html"><svg aria-hidden="true"><use href="images/icons.svg#home"/></svg>Home</a>
+        <a href="shelf.html" aria-current="page"><svg aria-hidden="true"><use href="images/icons.svg#shelf"/></svg>My Shelf</a>
+        <a href="about.html"><svg aria-hidden="true"><use href="images/icons.svg#about"/></svg>About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>My Shelf</h1>
+        <p>Search for books to add to this shared shelf.</p>
+        <form class="search" id="search" role="search">
+          <svg aria-hidden="true"><use href="images/icons.svg#search"/></svg>
+          <input type="search" aria-label="Search by title or author" placeholder="Search by title or author…" name="q" maxlength="120" required>
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <img src="images/reading.svg" alt="" width="424" height="216">
+    </div>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <div class="section-heading">
+        <h2 id="results-title">Search results</h2>
+        <button class="text-button" id="clear-search" type="button">Clear search</button>
+      </div>
+      <div id="matches" class="book-grid" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="saved-title">
+      <div class="section-heading shelf-heading">
+        <h2 id="saved-title">Saved books</h2>
+        <div class="filters" role="group" aria-label="Filter saved books by status">
+          <button type="button" value="all" aria-pressed="true">All books</button>
+          <button type="button" value="want_to_read" aria-pressed="false">Want to Read</button>
+          <button type="button" value="currently_reading" aria-pressed="false">Currently Reading</button>
+          <button type="button" value="finished" aria-pressed="false">Finished</button>
+        </div>
+      </div>
+      <div id="saved" class="book-grid" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>

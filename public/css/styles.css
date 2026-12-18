@@ -1,0 +1,925 @@
+/**============= 1. Colors and global styles===========**/
+
+:root {
+  --cream: #F5F3EE;
+  --green: #315B49;
+  --dark: #294D3D;
+  --sage: #A9BDA5;
+  --beige: #CFB58C;
+  --ink: #243B30;
+  --card: #FFFFFF;
+  --muted: #59685f;
+  --border: #dedfd6;
+  --serif: Georgia, 'Times New Roman', serif;
+  --shadow: 0 3px 9px #243b3007, 0 1px 2px #243b3005;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.55 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+.wrap {
+  width: min(1160px, 90%);
+  margin-inline: auto;
+}
+
+main {
+  padding-bottom: 2rem;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+.brand {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4.1vw, 3.6rem);
+}
+
+h1 em {
+  color: var(--green);
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+svg {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  color: var(--green);
+}
+
+/**============= 2. Buttons and keyboard focus===========**/
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: white;
+  background: var(--green);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+
+button:enabled:hover {
+  filter: brightness(0.92);
+}
+
+.goal-options button,
+.filters button {
+  padding: 0.54rem 0.3rem;
+  font-size: 0.875rem;
+  color: var(--green);
+  background: transparent;
+  border-color: #d5ddd4;
+}
+
+button[aria-pressed="true"] {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+:focus-visible {
+  outline: 3px solid #b46925;
+  outline-offset: 4px;
+}
+
+header :focus-visible,
+.timer :focus-visible {
+  outline-color: #f3d3a7;
+}
+
+/**============= 3. Navigation===========**/
+
+header {
+  color: var(--cream);
+  background: var(--dark);
+}
+
+header .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 2rem;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 78px;
+  font-weight: 500;
+  border-block: 3px solid transparent;
+}
+
+nav a:hover,
+nav [aria-current] {
+  color: #ffdfac;
+  border-bottom-color: var(--beige);
+}
+
+/**============= 4. Welcome section===========**/
+
+.intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 2rem;
+}
+
+.intro > div {
+  width: min(59%, 620px);
+}
+
+.intro p {
+  margin-top: 0.45rem;
+  font-size: 1.08rem;
+  color: var(--muted);
+}
+
+.intro img {
+  width: 38%;
+  height: auto;
+  margin-right: 2%;
+}
+
+/**============= 5. Search bar===========**/
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  padding: 0.4rem 0.4rem 0.4rem 1.1rem;
+  background: white;
+  border: 1px solid #d7dacf;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.search svg {
+  width: 22px;
+  height: 22px;
+  color: var(--muted);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0;
+  background: transparent;
+  border: 0;
+}
+
+.search input:focus {
+  outline: none;
+}
+
+.search:focus-within {
+  box-shadow: 0 0 0 3px var(--sage);
+}
+
+.search button {
+  padding-inline: 1.7rem;
+}
+
+/**============= 6. Dashboard cards===========**/
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.08fr;
+  gap: 1.3rem;
+}
+
+.card {
+  min-width: 0;
+  padding: 1.6rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.52rem;
+}
+
+.card h2 svg {
+  width: 23px;
+  height: 23px;
+  color: var(--green);
+}
+
+/**============= 7. Daily reading goal===========**/
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-block: 1.35rem 0.7rem;
+  color: var(--muted);
+}
+
+.progress-label strong {
+  font: 2.4rem/1 var(--serif);
+  color: var(--ink);
+}
+
+#percent {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+progress {
+  display: block;
+  width: 100%;
+  height: 9px;
+  margin-bottom: 1.55rem;
+  overflow: hidden;
+  background: #e8ece5;
+  border: none;
+  border-radius: 8px;
+}
+
+progress::-webkit-progress-bar {
+  background: #e8ece5;
+}
+
+progress::-webkit-progress-value {
+  background: var(--green);
+}
+
+progress::-moz-progress-bar {
+  background: var(--green);
+}
+
+.goal-options {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.goal-options button {
+  flex: 1;
+  white-space: nowrap;
+}
+
+/**============= 8. Reading timer===========**/
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.timer h2 svg {
+  color: #ebd4ab;
+}
+
+#elapsed {
+  margin: 0.65rem 0 1rem;
+  font: 500 3.6rem/1.25 'Segoe UI', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.timer-actions {
+  display: flex;
+  gap: 0.8rem;
+  width: min(100%, 255px);
+}
+
+.timer-actions button {
+  flex: 1;
+  padding: 0.66rem 0.45rem;
+  font-size: 0.95rem;
+}
+
+.timer-actions svg {
+  width: 17px;
+  height: 17px;
+}
+
+#toggle {
+  color: var(--dark);
+  background: var(--cream);
+}
+
+#finish {
+  background: transparent;
+  border-color: #cfddd3;
+}
+
+#finish:enabled:hover {
+  background: var(--dark);
+}
+
+#timer-message:not(:empty) {
+  margin-top: 1rem;
+}
+
+/**============= 9. Bookshelf statistics===========**/
+
+.overview {
+  display: flex;
+  flex-direction: column;
+}
+
+#stats,
+#stats-message {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 1.3rem;
+  margin-top: 1.25rem;
+}
+
+.chart {
+  position: relative;
+  width: 40%;
+  max-width: 134px;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, white 74%, #ebede7 75% 99%, transparent 100%);
+  border-radius: 50%;
+}
+
+.chart canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.chart p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+#total {
+  font: 2rem/1 var(--serif);
+  color: var(--ink);
+}
+
+#unit {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+#legend {
+  flex: 1;
+  font-size: 0.87rem;
+}
+
+#legend div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+#legend div + div {
+  margin-top: 0.8rem;
+}
+
+#legend div::before {
+  content: '';
+  flex: none;
+  width: 0.68rem;
+  height: 0.68rem;
+  background: var(--swatch);
+  border-radius: 50%;
+}
+
+dd {
+  margin-left: auto;
+  font-weight: 650;
+}
+
+/**============= 10. Search results and shelf filters===========**/
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 2.6rem 0 1.4rem;
+}
+
+.section-heading a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.section-heading a,
+.text-button {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.section-heading a:hover,
+.text-button:hover {
+  text-decoration: underline;
+}
+
+.text-button {
+  padding: 0.5rem 0;
+  color: var(--green);
+  background: transparent;
+}
+
+#results {
+  margin-bottom: 2.5rem;
+}
+
+#results .section-heading,
+.shelf-heading {
+  margin-top: 0.5rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filters button {
+  padding-inline: 1rem;
+  border-radius: 2rem;
+}
+
+/**============= 11. Book cards and reading status===========**/
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2.2rem clamp(1rem, 2.1vw, 2rem);
+}
+
+.book-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-wrap: anywhere;
+}
+
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: #e6e7dc;
+  border-radius: 4px 8px 8px 4px;
+  box-shadow: 1px 5px 10px #1e342c20, 1px 2px 3px #1e342c20;
+}
+
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0002, #fff2 2%, #0001 4%, transparent 6%);
+}
+
+.cover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover svg {
+  width: 34%;
+  height: 34%;
+  color: #748673;
+  stroke-width: 1;
+}
+
+.book-grid h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1.22rem;
+  line-height: 1.25;
+}
+
+.book-grid article p {
+  padding-bottom: 0.95rem;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+
+.add {
+  margin-top: auto;
+  padding: 0.54rem 0.3rem;
+  font-size: 0.875rem;
+  color: var(--green);
+  background: #ffffff80;
+  border-color: #bccbbf;
+}
+
+.add:disabled,
+.status {
+  color: var(--dark);
+  background: #dee7da;
+  border-color: transparent;
+  opacity: 1;
+}
+
+.status {
+  align-self: start;
+  margin-top: auto;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.status.want_to_read {
+  background: #ebdfcb;
+}
+
+.status.finished {
+  color: white;
+  background: var(--green);
+}
+
+.state {
+  grid-column: 1 / -1;
+  color: var(--muted);
+}
+
+.book-grid .state {
+  padding: 1.8rem;
+  text-align: center;
+  border: 1px dashed #b8c3b7;
+  border-radius: 12px;
+}
+
+.state .text-button {
+  display: inline-flex;
+  margin-left: 0.5rem;
+}
+
+/**============= 12. About page===========**/
+
+.about {
+  padding: clamp(1.4rem, 5vw, 4rem);
+}
+
+.about p {
+  max-width: 46rem;
+  margin: 0.85rem auto 0;
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+.about h2 {
+  max-width: 46rem;
+  margin: 2.1rem auto 0;
+}
+
+.about h2:first-child {
+  margin-top: 0;
+}
+
+/**============= 13. SweetAlert2 dialogs===========**/
+
+body .swal2-popup {
+  color: var(--ink);
+  border-radius: 18px;
+}
+
+body .swal2-title {
+  font: 1.9rem var(--serif);
+}
+
+body .swal2-select {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+/**============= 14. Responsive layouts===========**/
+
+@media (max-width: 1150px) {
+  .dashboard {
+    gap: 0.9rem;
+  }
+
+  .card:not(.about) {
+    padding: 1.2rem;
+  }
+
+  .goal-options {
+    gap: 0.32rem;
+  }
+
+  .goal-options button {
+    font-size: 0.8rem;
+  }
+
+  #stats {
+    gap: 0.85rem;
+  }
+
+  #legend {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 980px) {
+  .intro {
+    gap: 1rem;
+  }
+
+  .intro p {
+    font-size: 1rem;
+  }
+
+  .dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview {
+    grid-column: 1 / -1;
+  }
+
+  #stats {
+    gap: 2rem;
+    margin-top: 0.75rem;
+  }
+
+  .chart {
+    width: 110px;
+  }
+
+  #legend {
+    font-size: 0.92rem;
+  }
+
+  #legend div {
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #legend div + div {
+    margin-top: 0.5rem;
+  }
+
+  .shelf-heading {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .wrap {
+    width: 91%;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .brand {
+    gap: 0.35rem;
+    font-size: 1.55rem;
+  }
+
+  .brand img {
+    width: 32px;
+  }
+
+  nav a {
+    min-height: 66px;
+    font-size: 0.9rem;
+  }
+
+  nav svg {
+    display: none;
+  }
+
+  .intro {
+    position: relative;
+    padding-block: 1.75rem;
+  }
+
+  .intro > div {
+    width: 100%;
+  }
+
+  .intro img {
+    display: none;
+  }
+
+  .search {
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+    padding-left: 0.8rem;
+  }
+
+  .search button {
+    padding-inline: 0.9rem;
+  }
+
+  .search svg {
+    width: 18px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-label {
+    margin-top: 1rem;
+  }
+
+  progress {
+    margin-bottom: 1.1rem;
+  }
+
+  .goal-options button {
+    font-size: 0.9rem;
+  }
+
+  #elapsed {
+    font-size: 3.25rem;
+  }
+
+  .section-heading {
+    gap: 0.5rem;
+    margin: 2rem 0 1rem;
+  }
+
+  .section-heading a,
+  .text-button {
+    gap: 0.3rem;
+    font-size: 0.85rem;
+  }
+
+  .filters {
+    gap: 0.4rem;
+  }
+
+  .filters button {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.82rem;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  h1 {
+    font-size: 9vw;
+  }
+
+  nav {
+    gap: 0.9rem;
+  }
+
+  .intro p {
+    font-size: 0.94rem;
+  }
+
+  #stats {
+    gap: 1rem;
+  }
+
+  .chart {
+    width: 36%;
+  }
+
+  #legend {
+    font-size: 0.83rem;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 385px) {
+  .brand {
+    font-size: 1.3rem;
+  }
+
+  .brand img {
+    width: 26px;
+  }
+
+  nav {
+    gap: 0.68rem;
+  }
+
+  nav a {
+    font-size: 0.8rem;
+  }
+
+  .search svg {
+    display: none;
+  }
+
+  .search button {
+    padding-inline: 0.6rem;
+  }
+
+  .goal-options button {
+    font-size: 0.8rem;
+  }
+
+  .section-heading h2 {
+    font-size: 1.35rem;
+  }
+
+  .section-heading a svg {
+    display: none;
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | MyShelf</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/mark.svg" width="43" height="40" alt="">MyShelf</a>
+      <nav aria-label="Main">
+        <a href="index.html"><svg aria-hidden="true"><use href="images/icons.svg#home"/></svg>Home</a>
+        <a href="shelf.html"><svg aria-hidden="true"><use href="images/icons.svg#shelf"/></svg>My Shelf</a>
+        <a href="about.html" aria-current="page"><svg aria-hidden="true"><use href="images/icons.svg#about"/></svg>About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>About <em>MyShelf</em></h1>
+        <p>A small space for building a reading habit.</p>
+      </div>
+      <img src="/images/reading.svg" alt="" width="424" height="216">
+    </div>
+
+    <article class="card about">
+      <h2>Why MyShelf?</h2>
+      <p>When a friend recommends a book, it’s easy to jot the title down and forget about it. Even with a book in hand, it can be hard to find time to read. MyShelf brings a reading list and a daily timer together so you can pick a book and set aside a few minutes for it.</p>
+      <h2>Who it’s for</h2>
+      <p>Students can fit a chapter between classes. Casual readers can keep track of books they want to try. Anyone building a habit can choose a daily goal and finish a timed session to see their progress.</p>
+      <p>Everyone shares <a href="/shelf.html">one bookshelf</a>. Anyone can add books, and the chart counts everyone’s choices. Your goal and completed reading time stay in this browser and don’t sync across devices. Finish your timer before leaving Home to record a session.</p>
+      <h2>How it works</h2>
+      <p>MyShelf is an INST377 project at the University of Maryland. The pages use HTML, CSS and vanilla JavaScript. The Fetch API connects them to a Node.js and Express server, which searches <a href="https://openlibrary.org/">Open Library</a> and saves books in Supabase PostgreSQL. Chart.js draws the shelf chart, and SweetAlert2 handles the status picker and feedback.</p>
+    </article>
+  </main>
+</body>
+</html>

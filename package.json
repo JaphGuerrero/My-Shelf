@@ -1,0 +1,22 @@
+{
+  "name": "myshelf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Book discovery, a shared bookshelf and a daily reading timer for INST377.",
+  "type": "commonjs",
+  "main": "index.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "postinstall": "node copy-libraries.js",
+    "start": "node --env-file-if-exists=.env index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.1",
+    "chart.js": "4.6.3",
+    "express": "5.3.0",
+    "sweetalert2": "11.26.28"
+  }
+}

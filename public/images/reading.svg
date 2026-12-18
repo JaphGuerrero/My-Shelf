@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 424 216" fill="none" stroke="#294d3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">
+  <defs>
+    <path id="leaf" d="M0 0Q-14-24 3-44Q18-17 0 0Z"/>
+    <g id="sprig">
+      <use href="#leaf" fill="#879e79"/>
+      <path d="M0 0 2-33M1-13l-5-9m5 3 5-8" stroke-width="1"/>
+    </g>
+    <g id="dark">
+      <use href="#leaf" fill="#315b49"/>
+      <path d="M0-2 2-34M1-11l-6-10m6 4 6-10" stroke="#afbf9d" stroke-width="1"/>
+    </g>
+    <path id="star" d="M0-10Q1 0 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#d4a362" stroke="#be904f" stroke-width=".8"/>
+    <path id="lines" d="M0 0h119m9 0h17M56 4h65m-98 6h58m8 0h48M0 14h36m6 0h52" stroke="#b49465" stroke-width="1"/>
+  </defs>
+  <circle fill="#efdfc0" stroke="none" cx="240" cy="103" r="84"/>
+  <ellipse fill="#344937" opacity=".14" stroke="none" cx="215" cy="198" rx="175" ry="7"/>
+  <use href="#star" x="95" y="34"/>
+  <use href="#star" x="370" y="87"/>
+  <use href="#star" transform="translate(63 94) scale(.72)"/>
+  <use href="#star" transform="translate(272 52) scale(.73)"/>
+  <use href="#star" transform="translate(396 147) scale(.8)"/>
+  <g fill="#cf9c58" stroke="none">
+    <circle cx="109" cy="51" r="2"/><circle cx="52" cy="78" r="2.4"/>
+    <circle cx="258" cy="66" r="2.4"/><circle cx="309" cy="26" r="2"/>
+    <circle cx="387" cy="76" r="1.8"/><circle cx="41" cy="151" r="1.8"/>
+  </g>
+
+  <!-- Leaves behind the stack -->
+  <path d="M296 180Q318 126 327 53m-15 75q18-25 43-26m-37-14q-6-17-20-27m-4 84 2-35m5 70q33-29 60-40m-42 29q3-19 15-35m-6 33q24-4 38 6M125 184Q78 168 64 136m34 37q-5-24 2-40m-10 38q-21-6-37-3"/>
+  <use href="#sprig" transform="translate(327 57) rotate(23)"/>
+  <use href="#dark" transform="translate(321 90) rotate(-32) scale(1.02)"/>
+  <use href="#dark" transform="translate(322 84) rotate(48) scale(1.08)"/>
+  <use href="#sprig" transform="translate(315 117) rotate(-26) scale(.84)"/>
+  <use href="#sprig" transform="translate(332 110) rotate(80) scale(.94)"/>
+  <use href="#dark" transform="translate(295 117) rotate(-19) scale(.72)"/>
+  <use href="#sprig" transform="translate(324 150) rotate(29) scale(.79)"/>
+  <use href="#dark" transform="translate(351 145) rotate(65) scale(.97)"/>
+  <use href="#sprig" transform="translate(337 165) rotate(94)"/>
+  <use href="#dark" transform="translate(329 168) rotate(126) scale(.83)"/>
+  <use href="#dark" transform="translate(79 158) rotate(-41) scale(.91)"/>
+  <use href="#sprig" transform="translate(96 158) rotate(-6) scale(.81)"/>
+  <use href="#sprig" transform="translate(75 168) rotate(-75) scale(.88)"/>
+  <use href="#dark" transform="translate(96 174) rotate(-112) scale(.9)"/>
+  <path d="M84 155q-8-20 0-38m-2 17-9-12m264-8 12-23m-6 10-2-12"/>
+  <g fill="#c87d50" stroke-width="1.2">
+    <circle cx="84" cy="115" r="3.5"/><circle cx="72" cy="120" r="3.5"/>
+    <circle cx="349" cy="90" r="3.5"/><circle cx="341" cy="87" r="3"/>
+  </g>
+
+  <!-- Cloth bindings, page edges and bookmark -->
+  <g transform="rotate(1 192 176)">
+    <path fill="#315b49" d="M311 159v5h-8v26h8v5H103c-21 0-21-36 0-36Z"/>
+    <path fill="#fff2d7" d="M306 164q-5 13 0 26H119q-13-13 0-26Z"/>
+    <use href="#lines" transform="translate(124 170) scale(1.19 1)"/>
+    <path d="M115 160c-14 2-14 32 0 34m-7-34c-14 2-14 32 0 34" stroke="#d9b579" stroke-width="1.4"/>
+    <path d="M186 169v33l11-7 10 7v-33Z" fill="#bc7048"/>
+  </g>
+  <g transform="rotate(-1.5 207 143)">
+    <path fill="#ab603f" d="M122 123h189q15 0 13 20 1 18-13 18H122q-9-19 0-38Z"/>
+    <path fill="#c77e53" d="M121 123h176q10 0 10 20t-10 18H121q-13-19 0-38Z"/>
+    <g stroke="#ffe3a5">
+      <path d="M134 126q-7 16 0 32m6-32q-7 16 0 32m144-32q8 16 0 32m6-32q8 16 0 32"/>
+      <path d="M153 142h43m31 0h43m-58-8 8 8-8 8-8-8Z" stroke-width="1.4"/>
+      <circle cx="212" cy="142" r="1"/>
+    </g>
+  </g>
+  <g transform="rotate(2 194 110)">
+    <path d="M286 89v5h-6v25h6v5H108q-15 0-15-18 0-17 15-17Z" fill="#7f9879"/>
+    <path d="M282 94q-6 14 0 25H125q-12-13 0-25Z" fill="#fff3d9"/>
+    <use href="#lines" x="128" y="100"/>
+    <path d="M116 91q-12 12 0 31m-6-31q-12 14 0 31" stroke="#f1e2bd" stroke-width="1.6"/>
+  </g>
+
+  <!-- Speckled stoneware cup -->
+  <path d="M149 79c-40-1-34-51-5-30l-1 8c-19-20-25 12 6 14Z" fill="#fff1d8"/>
+  <path d="M159 82v5q22 5 44 0v-6" fill="#dac7a1"/>
+  <path d="M137 41q4 47 44 45 42 0 44-45Z" fill="#fff6df"/>
+  <path d="M139 45q14 41 67 33-12 10-35 6-25-4-32-39" fill="#e2cda6" stroke="none"/>
+  <ellipse cx="181" cy="41" rx="44" ry="7.8" fill="#fff4d6"/>
+  <path d="M144 45q37-12 74 0-37 8-74 0" fill="#905432" stroke-width="1.2"/>
+  <path d="M184 76q-1-9-8-18m6 9 7-9" stroke-width="1.2"/>
+  <path d="M182 68q-10-2-10-9 6 0 10 9Zm0 0q2-10 10-11-1 9-10 11Z" fill="#719070" stroke-width="1.2"/>
+  <path d="M157 57h1m6 13h.3m40-10h.1m-5 10h.1m12-14h.1m-46 6h.1" stroke="#a78354"/>
+  <path d="M174 29c-10-10 7-11 0-23m13 23c-6-7 6-10 2-18m9 18c-4-7 5-7 3-14" stroke="#8a9985"/>
+  <path d="M48 199h46m193 1h64m7 0h10" stroke-width="1.3"/>
+</svg>

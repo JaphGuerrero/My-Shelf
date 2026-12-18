@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | MyShelf</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="vendor/chart.js"></script>
+  <script defer src="vendor/sweetalert2.js"></script>
+  <script type="module" src="js/home.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="images/mark.svg" width="43" height="40" alt="">MyShelf</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page"><svg aria-hidden="true"><use href="images/icons.svg#home"/></svg>Home</a>
+        <a href="shelf.html"><svg aria-hidden="true"><use href="images/icons.svg#shelf"/></svg>My Shelf</a>
+        <a href="about.html"><svg aria-hidden="true"><use href="    images/icons.svg#about"/></svg>About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Welcome back, <em>reader.</em></h1>
+        <p>Find your next book and make time to read.</p>
+        <form class="search" id="search" role="search">
+          <svg aria-hidden="true"><use href="/images/icons.svg#search"/></svg>
+          <input type="search" aria-label="Search by title or author" placeholder="Search by title or author…" name="q" maxlength="120" required>
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <img src="/images/reading.svg" alt="" width="424" height="216">
+    </div>
+
+    <section id="results" aria-labelledby="results-title" hidden>
+      <div class="section-heading">
+        <h2 id="results-title">Search results</h2>
+        <button class="text-button" id="clear-search" type="button">Clear search</button>
+      </div>
+      <div id="matches" class="book-grid" aria-live="polite"></div>
+    </section>
+
+    <div class="dashboard">
+      <section class="card goal">
+        <h2><svg aria-hidden="true"><use href="/images/icons.svg#goal"/></svg>Daily goal</h2>
+        <div class="progress-label">
+          <p><strong id="minutes">0</strong> / <span id="target">20</span> min</p>
+          <span id="percent">0%</span>
+        </div>
+        <progress id="progress" value="0" max="100" aria-label="Today's reading progress"></progress>
+        <div class="goal-options" role="group" aria-label="Daily goal in minutes">
+          <button type="button" aria-pressed="false" value="10">10 min</button>
+          <button type="button" aria-pressed="true" value="20">20 min</button>
+          <button type="button" aria-pressed="false" value="30">30 min</button>
+          <button type="button" aria-pressed="false" value="60">60 min</button>
+        </div>
+      </section>
+
+      <section class="card timer">
+        <h2><svg aria-hidden="true"><use href="/images/icons.svg#timer"/></svg>Reading timer</h2>
+        <div role="timer" id="elapsed">00:00</div>
+        <div class="timer-actions">
+          <button type="button" id="toggle"><svg aria-hidden="true"><use href="/images/icons.svg#play"/></svg><span>Start</span></button>
+          <button type="button" id="finish" disabled><svg aria-hidden="true"><use href="/images/icons.svg#finish"/></svg>Finish</button>
+        </div>
+      </section>
+
+      <section class="card overview">
+        <h2><svg aria-hidden="true"><use href="/images/icons.svg#chart"/></svg>Shelf overview</h2>
+        <div id="stats-message" class="state" role="status">Loading shelf…</div>
+        <div id="stats" hidden>
+          <div class="chart">
+            <canvas width="240" height="240" aria-hidden="true"></canvas>
+            <p><strong id="total">0</strong><span id="unit">books</span></p>
+          </div>
+          <dl id="legend"></dl>
+        </div>
+      </section>
+    </div>
+    <p id="timer-message" role="status"></p>
+
+    <section id="discover" aria-labelledby="discover-title">
+      <div class="section-heading">
+        <h2 id="discover-title">Discover books</h2>
+        <a href="shelf.html">View my shelf <svg aria-hidden="true"><use href="images/icons.svg#arrow"/></svg></a>
+      </div>
+      <div id="picks" class="book-grid" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
